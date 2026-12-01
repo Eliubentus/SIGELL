@@ -1,15 +1,40 @@
-# SIGELL - Sistema de Gestión Legal de Litigios
-# Sistema de Gestión de Litigios Masivos, Provisión Contable de Contingencias y Procuración Judicial (Proyecto #22)
+# SIGELL — Sistema de Gestión Legal de Litigios
+
+**Sistema de Gestión de Litigios Masivos, Provisión Contable de Contingencias y Procuración Judicial (Proyecto #22)**
 
 Plataforma corporativa para la administración integral de expedientes judiciales masivos, cálculo automatizado de plazos fatales multijurisdiccionales, valoración de provisiones contables bajo norma NIC 37 / IFRS y gestión de acuerdos transaccionales.
 
+---
+
+## Enlaces del Proyecto
+* **Tablero Ágil (Scrum):** [GitHub Projects - SIGELL](https://github.com/users/Eliubentus/projects)
+* **Aplicación en Producción (Vercel):** *Pendiente de despliegue (Sprint 3)*
+* **Documentación API (Swagger):** `/api/docs` *(entorno local / producción)*
+
+---
+
 ## Arquitectura del Sistema
-* **Frontend:** Next.js + Tailwind CSS
+* **Frontend:** Next.js (App Router + TypeScript) + Tailwind CSS + shadcn/ui
 * **Backend:** Node.js / Supabase
 * **Base de Datos:** PostgreSQL
-* **Automatización:** n8n (Alertas de plazos fatales y reportes periódicos)
-* **Inteligencia Artificial:** [Nombre del modelo elegido] (Clasificación de riesgo procesal y resumen de actuaciones)
+* **Automatización:** n8n (Alertas críticas de plazos fatales a 48h y orquestación de IA)
+* **Inteligencia Artificial:** Google Gemini API (`gemini-2.5-flash`) — Clasificación automática de probabilidad de pérdida (`Remota`, `Posible`, `Probable`) y resumen ejecutivo de actuaciones judiciales
+* **Pruebas Unitarias:** Vitest
 * **Despliegue:** Vercel
+
+### Estructura de Carpetas
+```text
+SIGELL/
+├── database/          # Scripts SQL de esquema (01_schema.sql) y datos iniciales (02_seed.sql)
+├── n8n/               # Flujos de automatización exportados en formato JSON
+├── src/
+│   ├── app/           # Vistas UI (expedientes, contabilidad, acuerdos) y API Routes
+│   ├── components/    # Componentes reutilizables de interfaz
+│   ├── lib/supabase/  # Clientes de conexión a PostgreSQL / Supabase
+│   ├── services/      # Lógica de negocio pura (plazos fatales, NIC 37, VAN, Gemini)
+│   └── types/         # Interfaces y tipos TypeScript compartidos
+└── tests/             # Suite de pruebas unitarias con Vitest
+```
 
 ## Equipo de Desarrollo (UNEG - Ingeniería de Software I)
 * **Eliuber Gonzalez** – Líder de Proyecto, Integración de IA y Documentación (`feature/ia-documentacion`)
