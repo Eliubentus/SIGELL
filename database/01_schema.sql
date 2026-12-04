@@ -94,29 +94,3 @@ CREATE TABLE logs_ia_tokens (
     tokens_salida INTEGER NOT NULL DEFAULT 0,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
-
--- ============================================================================
--- DATOS INICIALES DE PRUEBA (SEED DATA)
--- ============================================================================
-
-INSERT INTO jurisdicciones (id, nombre, pais, horas_gracia) VALUES
-('11111111-1111-1111-1111-111111111111', 'Circunscripción Judicial Bolívar - Civil/Mercantil', 'Venezuela', 2),
-('22222222-2222-2222-2222-222222222222', 'Circunscripción Judicial Área Metropolitana de Caracas', 'Venezuela', 2);
-
-INSERT INTO calendario_judicial (jurisdiccion_id, fecha, descripcion, tipo) VALUES
-('11111111-1111-1111-1111-111111111111', '2026-12-24', 'Receso Judicial Navideño', 'Feria Judicial'),
-('11111111-1111-1111-1111-111111111111', '2026-12-25', 'Navidad', 'Feriado Nacional'),
-('11111111-1111-1111-1111-111111111111', '2026-12-31', 'Feriado Fin de Año', 'Feriado Nacional');
-
-INSERT INTO expedientes (id, numero_expediente, caratula, juzgado, jurisdiccion_id, abogado_responsable, estado_procesal, riesgo_procesal, fecha_inicio) VALUES
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'EXP-2026-001', 'Inversiones Caroní C.A. vs. Corporación Industrial del Sur', 'Juzgado Primero de Primera Instancia Civil y Mercantil - Puerto Ordaz', '11111111-1111-1111-1111-111111111111', 'Dra. Soriannys Lugo', 'Activo', 'Probable', '2026-10-15');
-
-INSERT INTO partes_procesales (expediente_id, nombre_razon_social, identificacion, rol) VALUES
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Inversiones Caroní C.A.', 'J-30123456-7', 'Demandante'),
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Corporación Industrial del Sur C.A.', 'J-40987654-1', 'Demandado');
-
-INSERT INTO pretensiones_economicas (expediente_id, dano_emergente, lucro_cesante, dano_moral, multas_punitivas, moneda) VALUES
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 45000.00, 18500.00, 10000.00, 2500.00, 'USD');
-
-INSERT INTO actuaciones_procesales (expediente_id, titulo, descripcion, fecha_notificacion, dias_plazo_legal, fecha_vencimiento_fatal, escrito_validado) VALUES
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Admisión de Demanda y Citación', 'Auto de admisión notificado por boleta electrónica para contestación.', '2026-11-18 10:00:00-04', 5, '2026-11-26 10:30:00-04', FALSE);
